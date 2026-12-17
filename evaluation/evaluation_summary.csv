@@ -1,0 +1,9 @@
+test_type,category,total_tests,passed_tests,failed_tests,pass_rate_pct
+Deterministic,Answer Scoring,10,10,0,100.0
+Deterministic,Guardrails,36,36,0,100.0
+Deterministic,Integrated Guardrails,4,4,0,100.0
+Deterministic,Response Contract,8,8,0,100.0
+Live LLM,Conversation Memory,1,1,0,100.0
+Live LLM,Quiz Generation,3,3,0,100.0
+Live LLM,Retrieval,1,1,0,100.0
+Live LLM,Teaching,5,5,0,100.0

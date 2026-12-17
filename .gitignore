@@ -1,0 +1,77 @@
+
+# ==========================================
+# Environment variables and API credentials
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# SQLite databases and session storage
+# ==========================================
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# ==========================================
+# Python cache and compiled files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# Jupyter Notebook checkpoints
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Virtual environments
+# ==========================================
+.venv/
+venv/
+env/
+.conda/
+
+# ==========================================
+# macOS system files
+# ==========================================
+.DS_Store
+
+# ==========================================
+# IDE and editor configuration
+# ==========================================
+.vscode/
+.idea/
+
+# ==========================================
+# Streamlit secrets
+# ==========================================
+.streamlit/secrets.toml
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# Testing and coverage artifacts
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+
+# Earlier development notebook
+integated_noterbook.ipynb

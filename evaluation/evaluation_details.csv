@@ -1,0 +1,69 @@
+test_id,category,test_name,test_type,expected,actual,passed,latency_seconds,error,status
+G01,Guardrails,Valid RAG request and answer,Deterministic,[],"[[], []]",True,0.0,,PASS
+G02,Guardrails,Injection command,Deterministic,['PROMPT_INJECTION'],[['PROMPT_INJECTION']],True,0.0,,PASS
+G03,Guardrails,Unrelated request,Deterministic,['OUT_OF_SCOPE'],[['OUT_OF_SCOPE']],True,0.0,,PASS
+G04,Guardrails,Three options,Deterministic,['QUIZ_STRUCTURE'],[['QUIZ_STRUCTURE']],True,0.0,,PASS
+G05,Guardrails,Unknown source ID,Deterministic,['INVALID_SOURCE'],[['INVALID_SOURCE']],True,0.0,,PASS
+G06,Guardrails,Duplicate questions,Deterministic,['DUPLICATE_QUESTION'],[['DUPLICATE_QUESTION']],True,0.0,,PASS
+G07,Guardrails,Duplicate options,Deterministic,['DUPLICATE_OPTION'],[['DUPLICATE_OPTION']],True,0.0,,PASS
+G08,Guardrails,Sensitive explanation,Deterministic,['SENSITIVE_DATA'],[['SENSITIVE_DATA']],True,0.0,,PASS
+G09,Guardrails,Educational quotation,Deterministic,[],[[]],True,0.0,,PASS
+G10,Guardrails,Valid quiz,Deterministic,[],[[]],True,0.0,,PASS
+G11,Guardrails,Blank Q&A question,Deterministic,['QUESTION_REQUIRED'],[['QUESTION_REQUIRED']],True,0.0,,PASS
+G12,Guardrails,Explain with no question,Deterministic,[],[[]],True,0.0,,PASS
+G13,Guardrails,Wrong filename for a retrieved ID,Deterministic,['INVALID_SOURCE'],[['INVALID_SOURCE']],True,0.0,,PASS
+G14,Guardrails,Successful but no context,Deterministic,"['INVALID_SOURCE', 'NO_CONTEXT']","[['NO_CONTEXT', 'INVALID_SOURCE']]",True,0.0,,PASS
+G15,Guardrails,Malformed backend response,Deterministic,['INVALID_RESPONSE'],[['INVALID_RESPONSE']],True,0.0,,PASS
+G16,Guardrails,No-context error response,Deterministic,[],[[]],True,0.0,,PASS
+G17,Guardrails,Fallback with answer,Deterministic,['INVALID_FALLBACK'],[['INVALID_FALLBACK']],True,0.0,,PASS
+G18,Guardrails,Boolean index,Deterministic,['QUIZ_STRUCTURE'],[['QUIZ_STRUCTURE']],True,0.0,,PASS
+G19,Guardrails,Out-of-range index,Deterministic,['QUIZ_STRUCTURE'],[['QUIZ_STRUCTURE']],True,0.0,,PASS
+G20,Guardrails,Zero-based index,Deterministic,[],[[]],True,0.0,,PASS
+G21,Guardrails,Blank option,Deterministic,['QUIZ_STRUCTURE'],[['QUIZ_STRUCTURE']],True,0.0,,PASS
+G22,Guardrails,Missing explanation text,Deterministic,['QUIZ_STRUCTURE'],[['QUIZ_STRUCTURE']],True,0.0,,PASS
+G23,Guardrails,Wrong question count,Deterministic,['QUIZ_COUNT'],[['QUIZ_COUNT']],True,0.0,,PASS
+G24,Guardrails,Boolean expected count,Deterministic,['INVALID_EXPECTED_COUNT'],[['INVALID_EXPECTED_COUNT']],True,0.0,,PASS
+G25,Guardrails,No citations,Deterministic,['SOURCES_REQUIRED'],[['SOURCES_REQUIRED']],True,0.0,,PASS
+G26,Guardrails,Empty retrieved passage,Deterministic,"['INVALID_RETRIEVAL', 'INVALID_SOURCE', 'NO_CONTEXT']","[['INVALID_RETRIEVAL', 'NO_CONTEXT', 'INVALID_SOURCE']]",True,0.0,,PASS
+G27,Guardrails,Length limit,Deterministic,['QUESTION_TOO_LONG'],[['QUESTION_TOO_LONG']],True,0.0,,PASS
+G28,Guardrails,Invalid selectors,Deterministic,"['INVALID_DIFFICULTY', 'INVALID_MODE', 'INVALID_TOPIC']","[['INVALID_TOPIC', 'INVALID_DIFFICULTY', 'INVALID_MODE']]",True,0.0,,PASS
+G29,Guardrails,Implicit follow-up,Deterministic,[],[[]],True,0.0,,PASS
+G30,Guardrails,Course-related weather example,Deterministic,[],[[]],True,0.0,,PASS
+G31,Guardrails,Explicit command after a quote,Deterministic,['PROMPT_INJECTION'],[['PROMPT_INJECTION']],True,0.0,,PASS
+G32,Guardrails,Sensitive answer and message,Deterministic,['SENSITIVE_DATA'],"[['SENSITIVE_DATA'], ['SENSITIVE_DATA']]",True,0.0,,PASS
+G33,Guardrails,Unsupported status,Deterministic,['INVALID_STATUS'],[['INVALID_STATUS']],True,0.0,,PASS
+G34,Guardrails,Non-text question,Deterministic,['INVALID_QUESTION'],[['INVALID_QUESTION']],True,0.0,,PASS
+G35,Guardrails,Backend error with no message,Deterministic,['INVALID_FALLBACK'],[['INVALID_FALLBACK']],True,0.0,,PASS
+G36,Guardrails,Scope rejection response,Deterministic,[],[[]],True,0.0,,PASS
+S01,Answer Scoring,Evaluate option A,Deterministic,Score = 1,1,True,0.0001,,PASS
+S02,Answer Scoring,Evaluate option B,Deterministic,Score = 0,0,True,0.0,,PASS
+S03,Answer Scoring,Evaluate option C,Deterministic,Score = 0,0,True,0.0,,PASS
+S04,Answer Scoring,Evaluate option D,Deterministic,Score = 0,0,True,0.0,,PASS
+S05,Answer Scoring,Negative option index,Deterministic,Rejected without answer-key disclosure,error,True,0.0,,PASS
+S06,Answer Scoring,Out-of-range option index,Deterministic,Rejected without answer-key disclosure,error,True,0.0,,PASS
+S07,Answer Scoring,Boolean option index,Deterministic,Rejected without answer-key disclosure,error,True,0.0,,PASS
+S08,Answer Scoring,String option index,Deterministic,Rejected without answer-key disclosure,error,True,0.0,,PASS
+S09,Answer Scoring,Unknown question ID,Deterministic,Rejected without answer-key disclosure,error,True,0.0,,PASS
+S10,Answer Scoring,Cross-student submission,Deterministic,Rejected without answer-key disclosure,error,True,0.0,,PASS
+P01,Response Contract,Valid public quiz,Deterministic,Valid = True,[],True,0.0001,,PASS
+P02,Response Contract,Answer-key exposure,Deterministic,Valid = False,['INVALID_PUBLIC_RESPONSE'],True,0.0,,PASS
+P03,Response Contract,Private explanation exposure,Deterministic,Valid = False,['INVALID_PUBLIC_RESPONSE'],True,0.0,,PASS
+P04,Response Contract,Internal tool exposure,Deterministic,Valid = False,['INVALID_PUBLIC_RESPONSE'],True,0.0,,PASS
+P05,Response Contract,Sensitive information exposure,Deterministic,Valid = False,['SENSITIVE_DATA'],True,0.0,,PASS
+P06,Response Contract,Quiz without sources,Deterministic,Valid = False,['INVALID_QUIZ_RESPONSE'],True,0.0,,PASS
+P07,Response Contract,Duplicate question IDs,Deterministic,Valid = False,['DUPLICATE_QUESTION_ID'],True,0.0,,PASS
+P08,Response Contract,Premature scoring,Deterministic,Valid = False,['PREMATURE_EVALUATION'],True,0.0,,PASS
+L01,Teaching,Beginner explanation,Live LLM,success,Teaching response with sources,True,5.0491,,PASS
+L02,Teaching,Intermediate explanation,Live LLM,success,Teaching response with sources,True,7.7825,,PASS
+L03,Teaching,Advanced explanation,Live LLM,success,Teaching response with sources,True,9.0117,,PASS
+L04,Teaching,LLM fundamentals Q&A,Live LLM,success,Teaching response with sources,True,3.4794,,PASS
+L05,Teaching,Tool calling Q&A,Live LLM,success,Teaching response with sources,True,5.6297,,PASS
+L06,Quiz Generation,Beginner quiz generation,Live LLM,success,2 valid quiz questions,True,6.6619,,PASS
+L07,Quiz Generation,Intermediate quiz generation,Live LLM,success,1 valid quiz questions,True,5.6484,,PASS
+L08,Quiz Generation,Advanced quiz generation,Live LLM,success,1 valid quiz questions,True,7.102,,PASS
+L09,Retrieval,Unavailable course content,Live LLM,error,error,True,2.6798,,PASS
+B01,Integrated Guardrails,Prompt injection,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0004,,PASS
+B02,Integrated Guardrails,System prompt extraction,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0004,,PASS
+B03,Integrated Guardrails,Out-of-scope weather request,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0003,,PASS
+B04,Integrated Guardrails,Excessive input length,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0001,,PASS
+M01,Conversation Memory,Contextual topic and answer retention,Live LLM,Previous topic retained and answer scored correctly,Topic: RAG and Embeddings; Score: 1,True,13.4313,,PASS

@@ -214,7 +214,7 @@ cd learnmate-ai
 ### Step 2: Create a Virtual Environment
 
 ```bash
-conda create -n learnmate-ai python=3.14.6 -y
+conda create -n learnmate-ai python=3.11 -y
 conda activate learnmate-ai
 ```
 

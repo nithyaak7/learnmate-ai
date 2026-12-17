@@ -75,3 +75,6 @@ htmlcov/
 
 # Earlier development notebook
 integated_noterbook.ipynb
+# Intermediate development artifacts
+LearnMate_AI_Integrated_Step15_Guardrails.ipynb
+rag_legacy.py

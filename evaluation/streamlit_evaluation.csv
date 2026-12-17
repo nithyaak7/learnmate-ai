@@ -1,13 +1,13 @@
 test_id,test_name,passed,latency_seconds,error,status
-UI01,Application startup,True,0.02,,PASS
-UI02,Empty Q&A input,True,0.05,,PASS
-UI03,Explain mode,True,6.65,,PASS
-UI04,Q&A mode,True,2.99,,PASS
-UI05,Dynamic quiz generation,True,6.31,,PASS
+UI01,Application startup,True,0.03,,PASS
+UI02,Empty Q&A input,True,0.08,,PASS
+UI03,Explain mode,True,7.71,,PASS
+UI04,Q&A mode,True,4.7,,PASS
+UI05,Dynamic quiz generation,True,7.87,,PASS
 UI06,Incomplete quiz submission,True,0.02,,PASS
-UI07,Deterministic quiz scoring,True,0.02,,PASS
-UI08,Prompt injection rejection,True,0.05,,PASS
-UI09,Out-of-scope request rejection,True,0.05,,PASS
-UI10,Unavailable course content,True,3.13,,PASS
-UI11,New conversation reset,True,0.06,,PASS
-UI12,Student session isolation,True,0.08,,PASS
+UI07,Deterministic quiz scoring,True,0.05,,PASS
+UI08,Prompt injection rejection,True,0.06,,PASS
+UI09,Out-of-scope request rejection,True,0.06,,PASS
+UI10,MCP and A2A quiz generation,True,5.82,,PASS
+UI11,New conversation reset,True,0.09,,PASS
+UI12,Student session isolation,True,0.06,,PASS

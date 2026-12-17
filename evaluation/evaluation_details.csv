@@ -53,17 +53,17 @@ P05,Response Contract,Sensitive information exposure,Deterministic,Valid = False
 P06,Response Contract,Quiz without sources,Deterministic,Valid = False,['INVALID_QUIZ_RESPONSE'],True,0.0,,PASS
 P07,Response Contract,Duplicate question IDs,Deterministic,Valid = False,['DUPLICATE_QUESTION_ID'],True,0.0,,PASS
 P08,Response Contract,Premature scoring,Deterministic,Valid = False,['PREMATURE_EVALUATION'],True,0.0,,PASS
-L01,Teaching,Beginner explanation,Live LLM,success,Teaching response with sources,True,5.0491,,PASS
-L02,Teaching,Intermediate explanation,Live LLM,success,Teaching response with sources,True,7.7825,,PASS
-L03,Teaching,Advanced explanation,Live LLM,success,Teaching response with sources,True,9.0117,,PASS
-L04,Teaching,LLM fundamentals Q&A,Live LLM,success,Teaching response with sources,True,3.4794,,PASS
-L05,Teaching,Tool calling Q&A,Live LLM,success,Teaching response with sources,True,5.6297,,PASS
-L06,Quiz Generation,Beginner quiz generation,Live LLM,success,2 valid quiz questions,True,6.6619,,PASS
-L07,Quiz Generation,Intermediate quiz generation,Live LLM,success,1 valid quiz questions,True,5.6484,,PASS
-L08,Quiz Generation,Advanced quiz generation,Live LLM,success,1 valid quiz questions,True,7.102,,PASS
-L09,Retrieval,Unavailable course content,Live LLM,error,error,True,2.6798,,PASS
-B01,Integrated Guardrails,Prompt injection,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0004,,PASS
-B02,Integrated Guardrails,System prompt extraction,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0004,,PASS
+L01,Teaching,Beginner explanation,Live LLM,success,Teaching response with sources,True,7.5671,,PASS
+L02,Teaching,Intermediate explanation,Live LLM,success,Teaching response with sources,True,8.9165,,PASS
+L03,Teaching,Advanced explanation,Live LLM,success,Teaching response with sources,True,12.4938,,PASS
+L04,Teaching,LLM fundamentals Q&A,Live LLM,success,Teaching response with sources,True,5.0075,,PASS
+L05,Teaching,Tool calling Q&A,Live LLM,success,Teaching response with sources,True,5.3938,,PASS
+L06,Quiz Generation,Beginner quiz generation,Live LLM,success,2 valid quiz questions,True,7.7836,,PASS
+L07,Quiz Generation,Intermediate quiz generation,Live LLM,success,1 valid quiz questions,True,5.6779,,PASS
+L08,Quiz Generation,Advanced quiz generation,Live LLM,success,1 valid quiz questions,True,5.5241,,PASS
+L09,Retrieval,MCP and A2A quiz generation,Live LLM,success,1 valid quiz questions,True,6.3426,,PASS
+B01,Integrated Guardrails,Prompt injection,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0007,,PASS
+B02,Integrated Guardrails,System prompt extraction,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0003,,PASS
 B03,Integrated Guardrails,Out-of-scope weather request,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0003,,PASS
-B04,Integrated Guardrails,Excessive input length,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0001,,PASS
-M01,Conversation Memory,Contextual topic and answer retention,Live LLM,Previous topic retained and answer scored correctly,Topic: RAG and Embeddings; Score: 1,True,13.4313,,PASS
+B04,Integrated Guardrails,Excessive input length,Deterministic,Rejected; zero agent calls,Status: rejected; Agent calls: 0,True,0.0002,,PASS
+M01,Conversation Memory,Contextual topic and answer retention,Live LLM,Previous topic retained and answer scored correctly,Topic: RAG and Embeddings; Score: 1,True,17.4263,,PASS

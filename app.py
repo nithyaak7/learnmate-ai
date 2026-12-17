@@ -617,5 +617,5 @@ st.divider()
 st.caption("LearnMate AI | DADS 5250")
 
 st.caption(
-    "Development mode: Integrated backend with mock retrieval"
+    "Integrated backend with semantic RAG"
 )

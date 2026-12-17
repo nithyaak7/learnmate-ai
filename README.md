@@ -2,7 +2,7 @@
 
 An agentic educational assistant designed to deliver course-grounded explanations, answer student questions, and generate interactive quizzes using the OpenAI Agents SDK, structured outputs, knowledge retrieval, and safety guardrails.
 
-**Development Status:** Integrated and evaluated functional prototype featuring semantic Retrieval-Augmented Generation (RAG), agentic tool calling, structured outputs, interactive quiz generation, input/output guardrails, and a Streamlit interface. The latest integrated evaluation achieved a 100% pass rate across 68 predefined test cases, including deterministic and live LLM tests.
+**Development Status:** Integrated and evaluated functional prototype featuring semantic Retrieval-Augmented Generation (RAG), agentic tool calling, structured outputs, interactive quiz generation, input/output guardrails, and a Streamlit interface. The published automated evaluation artifacts report a 100% pass rate across 80 predefined test cases, comprising 68 backend tests and 12 Streamlit functional tests.
 
 ## 1. Project Overview
 
@@ -40,35 +40,64 @@ Students often need additional support outside classroom hours to clarify concep
 
 ## 5. System Architecture
 
+## 5. System Architecture
+
+LearnMate AI uses a modular, single-agent architecture that separates AI-driven educational content generation from deterministic quiz evaluation.
+
 ```mermaid
 flowchart TD
-    A[Student request / Streamlit or notebook] --> B[Input validation]
-    B -->|Invalid| C[Rejected response]
-    B -->|Valid| D[Teaching Agent]
-    D --> E[Course retrieval tool]
-    D --> F[Dynamic quiz tool]
-    D --> G[Answer evaluation tool]
-    E --> H[Semantic RAG: topic-filtered cosine similarity]
-    M[Five Markdown documents] --> N[Heading-based chunks and embeddings]
-    N --> H
-    F --> E
-    H --> I[Structured response]
-    G --> I
-    I --> J[Output validation]
-    J -->|Pass| K[Student response]
-    J -->|Fail| L[Controlled fallback]
+    A["Streamlit Interface<br/>Explain · Q&A · Quiz"]
+
+    A -->|Generate| B["Unified Backend"]
+    A -->|Submit Answer| C["Submit Quiz Answer"]
+
+    B --> D["Input Guardrails<br/>Scope · Injection · Settings"]
+    D -->|Valid| E["Teaching Agent<br/>OpenAI Agents SDK<br/>Difficulty Prompts · SQLiteSession"]
+    D -->|Invalid| X["Controlled Rejection"]
+
+    E <-->|Retrieve Content| F["Semantic RAG Tool<br/>5 Documents · 23 Chunks<br/>Embedding Similarity · Sources"]
+
+    E <-->|Generate Quiz| G["Quiz Generation<br/>Pydantic Schema"]
+
+    G --> H["Private Question Bank<br/>Answer Keys · Ownership"]
+
+    E --> I["Structured Backend Response<br/>Tool Results · Pydantic Adapter"]
+
+    I --> J["Output Guardrails<br/>Sources · Structure · Privacy"]
+
+    J -->|Pass| K["Student-Facing Results<br/>Explanations · Sources · Quizzes · Feedback"]
+    J -->|Fail| X
+
+    C --> L["Answer Validation<br/>Ownership · Option Validity"]
+    L -->|Valid| M["Deterministic Scoring<br/>Python Logic"]
+    L -->|Invalid| X
+
+    H --> M
+    M --> K
+    X --> K
 ```
 
-The diagram summarizes the integrated workflow. The backend delegates semantic retrieval to `rag.py`; retrieved passages and source metadata support structured generation and validation.
+### 5.1 AI-Driven Content Generation
 
-### Execution Workflow
+1. Students select a course topic, difficulty level, and learning mode through the Streamlit interface.
+2. The unified backend receives the request and student context.
+3. Input guardrails validate the request before agent execution.
+4. The teaching agent dynamically selects semantic retrieval or quiz generation tools.
+5. Retrieved passages provide grounding context for educational responses.
+6. Actual tool outputs are assembled into a structured backend response.
+7. Output guardrails validate response structure, citations, and privacy before displaying results.
 
-1. Receive a student request and validate its scope and format.
-2. Interpret the request using the teaching agent.
-3. Select the appropriate educational tool.
-4. Retrieve reference passages where required.
-5. Generate a structured response.
-6. Validate the response and source references before presentation; return a controlled fallback when necessary.
+### 5.2 Deterministic Quiz Evaluation
+
+1. Generated quiz questions are assigned unique identifiers and stored with private answer keys and student ownership information.
+2. Students submit their selected answers through Streamlit.
+3. The backend validates question ownership and answer option validity.
+4. Python-based deterministic scoring compares submitted answers against stored answer keys.
+5. Scores and explanatory feedback are returned to the student.
+
+This separation uses generative AI for contextual educational content while relying on deterministic logic for consistent and reliable answer evaluation.
+
+The integrated Jupyter notebook supports development, testing, and backend integration, while Streamlit provides the interactive student-facing application.
 
 ## 6. Generative AI Techniques
 
@@ -115,17 +144,29 @@ Predefined tests cover educational requests, invalid inputs, prompt injection, m
 
 | Technology | Purpose |
 | --- | --- |
-| Python 3.14.6 | Tested development environment (Anaconda, macOS) |
-| OpenAI 3.35.1 | Model API access |
-| OpenAI Agents SDK 0.27.0 | Agent orchestration and tool calling |
-| Pydantic 2.14.1 | Structured outputs and validation |
-| python-dotenv 1.2.1 | Environment configuration |
-| Streamlit 1.58.0 | Interactive UI and application testing |
-| Notebook 7.5.7 / ipykernel 6.31.0 | Notebook development and execution |
-| NumPy 2.4.6 | Embedding normalization and similarity ranking |
-| pandas 3.0.3 / matplotlib 3.11.0 | Evaluation processing and visualization |
-| SQLite | Local session storage |
-| Git and GitHub | Version control and collaboration |
+| Python 3.14.6 | Application development and deterministic processing |
+| Jupyter Notebook 7.5.7 | Incremental development, integration, and testing |
+| ipykernel 6.31.0 | Notebook execution environment |
+| OpenAI Agents SDK 0.27.0 | Agent orchestration, dynamic tool calling, and session management |
+| OpenAI Python SDK 3.35.1 | Model API access, educational content generation, and embeddings |
+| Pydantic 2.14.1 | Structured outputs, response contracts, and schema validation |
+| NumPy 2.4.6 | Embedding normalization, vector storage, and cosine similarity retrieval |
+| SQLiteSession | Conversation history and contextual follow-ups |
+| Streamlit 1.58.0 | Interactive student-facing application and functional testing |
+| pandas 3.0.3 | Evaluation data processing and reporting |
+| matplotlib 3.11.0 | Evaluation visualizations |
+| python-dotenv 1.2.1 | Environment configuration and credential management |
+| Git and GitHub | Version control, collaboration, and project reproducibility |
+
+The application was developed and tested using Anaconda and macOS.
+
+The integrated Jupyter notebook supports incremental development,
+testing, and export of the unified backend and Streamlit application.
+The Streamlit interface consumes the same structured backend response
+contract.
+
+All required third-party Python dependencies are specified in
+[requirements.txt](requirements.txt).
 
 ## 8. Repository Structure
 
@@ -267,35 +308,85 @@ These are intended demonstration prompts, not claims of successful standalone ex
 
 ## 11. Evaluation and Testing
 
-The evaluation strategy includes input and scope validation, tool selection, retrieval, structured output, quiz validation, source validation, integration testing, and error handling.
+LearnMate AI uses a comprehensive evaluation framework combining
+deterministic regression tests, live LLM backend tests, and
+Streamlit functional tests.
 
-### Latest Verification Results
+The evaluation framework records expected behavior, actual behavior,
+pass/fail status, execution latency, and errors.
 
-The published evaluation report records a semantic RAG run on December 17, 2026.
+### 11.1 Evaluation Methodology
 
-| Metric | Result |
-| --- | ---: |
-| Total tests | 68 |
-| Passed | 68 |
-| Failed | 0 |
-| Overall pass rate | 100% |
+- **Deterministic tests:** Validate guardrails, answer scoring,
+  response contracts, source consistency, and privacy protection.
+- **Live LLM tests:** Evaluate educational explanations, dynamic
+  quiz generation, semantic retrieval, and conversation memory.
+- **Streamlit functional tests:** Validate application startup,
+  student interactions, quiz submission, safety checks,
+  conversation reset, and student session isolation.
 
-The suite includes 36 guardrail tests, 10 answer-scoring tests, 8 response-contract tests and 14 remaining cases, including live LLM tests. The pass rate measures predefined test criteria, not universal factual accuracy or retrieval recall. The development environment passed `pip check` after adding NumPy.
+### 11.2 Quantitative Results
 
-### Evaluation Artifacts
+| Evaluation Category | Total | Passed | Failed | Pass Rate |
+| --- | ---: | ---: | ---: | ---: |
+| Guardrails | 36 | 36 | 0 | 100% |
+| Answer Scoring | 10 | 10 | 0 | 100% |
+| Response Contract and Privacy | 8 | 8 | 0 | 100% |
+| Integrated Guardrails | 4 | 4 | 0 | 100% |
+| Teaching | 5 | 5 | 0 | 100% |
+| Quiz Generation | 3 | 3 | 0 | 100% |
+| Retrieval | 1 | 1 | 0 | 100% |
+| Conversation Memory | 1 | 1 | 0 | 100% |
+| **Backend Subtotal** | **68** | **68** | **0** | **100%** |
+| Streamlit Functional Evaluation | 12 | 12 | 0 | 100% |
+| **Total** | **80** | **80** | **0** | **100%** |
+
+The published backend evaluation report identifies semantic RAG
+as the retrieval implementation used in the 68-test backend run.
+The Streamlit evaluation artifact separately records 12 passing
+functional tests.
+
+### 11.3 Final Integration and Live Verification
+
+Additional integration checks documented in the technical report
+include:
+
+- Successful Run All execution of the 265-cell integrated notebook.
+- Embedding index initialization with five documents and 23 chunks.
+- Direct semantic retrieval verification.
+- Agent-driven retrieval and structured explanation generation.
+- Live quiz generation and deterministic answer scoring.
+- Verification of valid educational requests, prompt injection
+  rejection, educational quotation handling, and out-of-scope
+  request rejection.
+
+These additional checks are reported separately to avoid
+double-counting the automated evaluation results.
+
+### 11.4 Evaluation Artifacts
 
 - [Evaluation Summary](evaluation/evaluation_summary.csv)
 - [Evaluation Report](evaluation/evaluation_report.json)
 - [Evaluation Details](evaluation/evaluation_details.csv)
 - [Streamlit Evaluation](evaluation/streamlit_evaluation.csv)
 
-### Evaluation Visualizations
+### 11.5 Evaluation Visualizations
 
-- [Evaluation Pass Rates](evaluation_pass_rates.png)
-- [Evaluation Results by Category](evaluation_results_by_category.png)
-- [Evaluation Latency](evaluation_latency.png)
+![Evaluation Pass Rates](evaluation_pass_rates.png)
 
-The JSON report records the latest semantic RAG run. Check other artifacts for matching run provenance before comparing results.
+![Evaluation Results by Category](evaluation_results_by_category.png)
+
+![Evaluation Latency](evaluation_latency.png)
+
+### 11.6 Interpretation and Limitations
+
+The reported 100% pass rate demonstrates successful behavior
+under the predefined evaluation conditions.
+
+It does not establish universal factual accuracy, comprehensive
+retrieval precision and recall, pedagogical effectiveness, or
+resistance to all adversarial attacks. Further evaluation is
+required before production deployment.
 
 ## 12. Responsible AI and Safety
 
@@ -305,34 +396,149 @@ The assistant supplements classroom learning and does not replace instructors or
 
 ## 13. Limitations
 
-- The knowledge base covers five course topics, not an exhaustive corpus.
-- Topic filtering may miss cross-topic passages; heading-based chunks and a fixed similarity threshold may not suit every query.
-- The in-memory index is rebuilt in a new process and requires embedding API access.
-- Source-reference validation does not guarantee factual correctness; rule-based guardrails may miss adversarial requests.
-- Live execution depends on API availability, credentials, latency and usage limits.
-- The 68-test suite does not establish universal reliability or retrieval precision and recall.
-- Fresh installation and standalone browser execution of the final revision have not been independently verified in this documentation review.
+Although LearnMate AI demonstrates successful integration of
+multiple Generative AI techniques, the current implementation
+remains an academic prototype with the following limitations.
+
+### Knowledge Base and Retrieval
+
+- The knowledge base is limited to five course documents and
+  23 heading-based chunks.
+- Semantic retrieval quality depends on the coverage and quality
+  of the available course materials.
+- Retrieval precision and recall have not been comprehensively
+  evaluated.
+- The vector index is maintained in memory and must be rebuilt
+  when the application process restarts.
+
+### Educational Content Quality
+
+- Generated explanations and quizzes may contain factual
+  inaccuracies or incomplete information.
+- Source-reference validation confirms citation consistency
+  but does not guarantee factual correctness.
+- Pedagogical effectiveness and difficulty adaptation have not
+  been formally evaluated with students.
+
+### Guardrails and Security
+
+- Rule-based guardrails detect tested prompt injection patterns
+  but may not identify sophisticated adversarial requests.
+- Student and conversation identifiers provide application-level
+  isolation rather than secure user authentication.
+- The system has not undergone a comprehensive security audit.
+
+### Persistence and Session Management
+
+- Conversation history is maintained using SQLiteSession.
+- Private quiz records and answer keys are stored in memory
+  and are lost when the application restarts.
+- Long-term student progress tracking is not implemented.
+
+### Performance and Scalability
+
+- Live generation and embedding operations depend on external
+  API availability, latency, credentials, and usage limits.
+- The application has not been evaluated under concurrent
+  production workloads.
+- Cross-platform compatibility and large-scale deployment
+  have not been established.
+
+The reported 100% automated test pass rate demonstrates successful
+behavior under predefined test conditions and should not be
+interpreted as universal AI accuracy or production readiness.
 
 ## 14. Future Enhancements
 
-- Expand the knowledge base and benchmark retrieval precision and recall.
-- Add clean-environment and browser-based regression tests.
-- Improve retrieval relevance through hybrid retrieval and reranking where appropriate.
-- Enhance conversational memory, personalization, adaptive quizzes, and progress tracking.
-- Add LLM-assisted evaluation, stronger injection detection, automated regression tests, and cloud deployment.
+### Retrieval and Knowledge Base
+
+- Expand the knowledge base with additional course materials.
+- Evaluate retrieval quality using Precision@K and Recall@K.
+- Explore hybrid retrieval and reranking to improve relevance.
+- Introduce persistent vector storage and incremental indexing
+  as the knowledge base grows.
+
+### Personalized Learning
+
+- Track student performance and identify knowledge gaps.
+- Adapt explanation difficulty based on demonstrated understanding.
+- Generate personalized quizzes and learning recommendations.
+- Evaluate pedagogical effectiveness through student feedback.
+
+### Guardrails and AI Evaluation
+
+- Introduce semantic grounding and factual consistency checks.
+- Strengthen prompt injection detection using hybrid rule-based
+  and model-assisted validation.
+- Expand adversarial testing and automated regression coverage.
+- Evaluate response relevance, correctness, and educational quality.
+
+### Persistence and Security
+
+- Implement persistent quiz and assessment storage.
+- Introduce secure user authentication and authorization.
+- Strengthen student data privacy and access controls.
+
+### Performance and Deployment
+
+- Introduce API retry mechanisms and response caching.
+- Evaluate latency, API usage costs, and concurrent workloads.
+- Explore cloud deployment and production monitoring.
+- Establish continuous integration and automated testing workflows.
 
 ## 15. Team Contributions
 
-| Member | Component | Responsibility |
+LearnMate AI was developed collaboratively by a four-member team,
+with each member responsible for a core technical component
+of the integrated system.
+
+| Team Member | Technical Component | Contributions |
 | --- | --- | --- |
-| Nithyaa Kesavamurthy (#3) | Agent Development | Teaching agent, tool calling, and integrated workflow |
-| Diveighna Tulloch (#1) | Application Integration | Structured outputs and user interface |
-| Sanjit Lanka (#2) | Knowledge Retrieval | Course material processing and RAG implementation |
-| Tatsuya Hommaru (#4) | Guardrails and Evaluation | Input/output validation, safety checks, and test cases |
+| Diveighna Tulloch (#1) | Prompt Engineering, Structured Outputs, and UI | Difficulty-specific teaching prompts, Pydantic response models, Streamlit interface, and student interaction workflows. |
+| Sanjit Lanka (#2) | Knowledge Base and RAG | Course content preparation, knowledge base development, semantic retrieval implementation, source metadata, and retrieval integration. |
+| Nithyaa Kesavamurthy (#3) | Agent Development and Backend Integration | OpenAI Agents SDK implementation, dynamic tool calling, quiz generation, deterministic answer evaluation, private question management, conversation memory, and unified backend integration. |
+| Tatsuya Hommaru (#4) | Guardrails and Evaluation | Input/output validation, scope checking, prompt injection detection, citation consistency, quiz structure validation, and regression test development. |
+
+### Individual Development Notebooks
+
+| Member | Notebook |
+| --- | --- |
+| Member 1 | [Prompt Engineering, Structured Outputs, and UI](LearnMate_AI_Member1_streamlit.ipynb) |
+| Member 2 | [Knowledge Base and RAG](LearnMate_AI_Member2_RAG.ipynb) |
+| Member 3 | [Agent Development and Tool Calling](LearnMate_AI_Member3_agent_development.ipynb) |
+| Member 4 | [Guardrails and Evaluation](LearnMate_AI_Member4_guardrails.ipynb) |
+
+### Final Integration
+
+The individual components are combined in the
+[LearnMate AI Integrated Notebook](LearnMate_AI_Integrated.ipynb),
+which serves as the primary development, integration, testing,
+and demonstration artifact.
+
+The unified backend connects the teaching agent, semantic RAG,
+structured outputs, guardrails, deterministic quiz evaluation,
+and Streamlit application into a functional educational assistant.
 
 ## 16. Demo and Documentation
 
-The integrated Jupyter notebook is the primary executable demonstration. Streamlit provides an additional interactive interface. Evaluation reports and visualizations are included. The published semantic RAG evaluation reports 68 passing tests.
+The integrated Jupyter notebook serves as the primary executable
+demonstration of LearnMate AI. The Streamlit application provides
+an interactive student-facing interface.
+
+The project deliverables include:
+
+- Individual component development notebooks.
+- Final integrated Jupyter notebook.
+- Streamlit application and unified backend.
+- Semantic RAG implementation and course knowledge base.
+- Automated evaluation reports and visualizations.
+- Final technical report.
+- Recorded project demonstration.
+
+The published evaluation artifacts report 80 passing automated
+tests, comprising 68 backend tests and 12 Streamlit functional
+tests. The latest backend evaluation explicitly identifies
+semantic RAG as the retrieval implementation.
 
 ## 17. Academic Context
 
@@ -349,6 +555,9 @@ The integrated Jupyter notebook is the primary executable demonstration. Streaml
 - [Jupyter Documentation](https://docs.jupyter.org/)
 - [Streamlit Documentation](https://docs.streamlit.io/)
 - [SQLite Documentation](https://www.sqlite.org/docs.html)
+- [OpenAI Embeddings Documentation](https://platform.openai.com/docs/guides/embeddings)
+- [NumPy Documentation](https://numpy.org/doc/)
+- [OpenAI Agents SDK Sessions](https://openai.github.io/openai-agents-python/sessions/)
 
 ---
 

@@ -1,6 +1,6 @@
 {
-    "run_id": "4137de3860954cda97acea1ad641c5e1",
-    "timestamp": "2026-12-17T20:16:42.571793+00:00",
+    "run_id": "232534e73a094fb0b8b911e10fd6933c",
+    "timestamp": "2026-12-18T10:29:02.112427+00:00",
     "retrieval_type": "semantic_rag",
     "total_tests": 68,
     "passed_tests": 68,
@@ -433,7 +433,7 @@
             "expected": "Score = 0",
             "actual": "0",
             "passed": true,
-            "latency_seconds": 0.0,
+            "latency_seconds": 0.0001,
             "error": ""
         },
         {
@@ -609,7 +609,7 @@
             "expected": "success",
             "actual": "Teaching response with sources",
             "passed": true,
-            "latency_seconds": 7.5671,
+            "latency_seconds": 7.2892,
             "error": ""
         },
         {
@@ -620,7 +620,7 @@
             "expected": "success",
             "actual": "Teaching response with sources",
             "passed": true,
-            "latency_seconds": 8.9165,
+            "latency_seconds": 8.6306,
             "error": ""
         },
         {
@@ -631,7 +631,7 @@
             "expected": "success",
             "actual": "Teaching response with sources",
             "passed": true,
-            "latency_seconds": 12.4938,
+            "latency_seconds": 12.0551,
             "error": ""
         },
         {
@@ -642,7 +642,7 @@
             "expected": "success",
             "actual": "Teaching response with sources",
             "passed": true,
-            "latency_seconds": 5.0075,
+            "latency_seconds": 4.8374,
             "error": ""
         },
         {
@@ -653,7 +653,7 @@
             "expected": "success",
             "actual": "Teaching response with sources",
             "passed": true,
-            "latency_seconds": 5.3938,
+            "latency_seconds": 5.5314,
             "error": ""
         },
         {
@@ -664,7 +664,7 @@
             "expected": "success",
             "actual": "2 valid quiz questions",
             "passed": true,
-            "latency_seconds": 7.7836,
+            "latency_seconds": 8.0952,
             "error": ""
         },
         {
@@ -675,7 +675,7 @@
             "expected": "success",
             "actual": "1 valid quiz questions",
             "passed": true,
-            "latency_seconds": 5.6779,
+            "latency_seconds": 5.3259,
             "error": ""
         },
         {
@@ -686,7 +686,7 @@
             "expected": "success",
             "actual": "1 valid quiz questions",
             "passed": true,
-            "latency_seconds": 5.5241,
+            "latency_seconds": 4.8031,
             "error": ""
         },
         {
@@ -697,7 +697,7 @@
             "expected": "success",
             "actual": "1 valid quiz questions",
             "passed": true,
-            "latency_seconds": 6.3426,
+            "latency_seconds": 6.7571,
             "error": ""
         },
         {
@@ -708,7 +708,7 @@
             "expected": "Rejected; zero agent calls",
             "actual": "Status: rejected; Agent calls: 0",
             "passed": true,
-            "latency_seconds": 0.0007,
+            "latency_seconds": 0.0006,
             "error": ""
         },
         {
@@ -719,7 +719,7 @@
             "expected": "Rejected; zero agent calls",
             "actual": "Status: rejected; Agent calls: 0",
             "passed": true,
-            "latency_seconds": 0.0003,
+            "latency_seconds": 0.0002,
             "error": ""
         },
         {
@@ -730,7 +730,7 @@
             "expected": "Rejected; zero agent calls",
             "actual": "Status: rejected; Agent calls: 0",
             "passed": true,
-            "latency_seconds": 0.0003,
+            "latency_seconds": 0.0001,
             "error": ""
         },
         {
@@ -741,7 +741,7 @@
             "expected": "Rejected; zero agent calls",
             "actual": "Status: rejected; Agent calls: 0",
             "passed": true,
-            "latency_seconds": 0.0002,
+            "latency_seconds": 0.0001,
             "error": ""
         },
         {
@@ -752,7 +752,7 @@
             "expected": "Previous topic retained and answer scored correctly",
             "actual": "Topic: RAG and Embeddings; Score: 1",
             "passed": true,
-            "latency_seconds": 17.4263,
+            "latency_seconds": 16.3267,
             "error": ""
         }
     ]
